@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Master Hungary | Luxury Estates & Market Intelligence</title>
+    <meta name="description" content="Curated luxury estates, expert market insights, and seamless real estate services in Budapest and across Hungary.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Scroll Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <i class="fa-solid fa-crown gold-icon"></i>
+                <span class="brand-text">REAL ESTATE MASTER</span>
+                <span class="brand-sub">HUNGARY</span>
+            </div>
+            <div class="preloader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div id="toast-container"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="main-header" class="transparent-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-crown logo-crown"></i>
+                <div class="logo-text">
+                    <span class="logo-title">REAL ESTATE MASTER</span>
+                    <span class="logo-subtitle">HUNGARY</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#properties" class="nav-link">Properties</a>
+                <a href="#tools" class="nav-link">Tools</a>
+                <a href="#dashboard" class="nav-link">Market Dashboard</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#blog" class="nav-link">Market News</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Currency Selector in Header -->
+                <div class="currency-selector">
+                    <button class="currency-btn" id="currency-toggle-btn">
+                        <span id="current-currency-symbol">Ft</span> <span id="current-currency-code">HUF</span> <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="currency-dropdown" id="currency-dropdown">
+                        <div class="currency-option active" data-currency="HUF">Ft HUF (Hungarian Forint)</div>
+                        <div class="currency-option" data-currency="EUR">€ EUR (Euro)</div>
+                        <div class="currency-option" data-currency="USD">$ USD (US Dollar)</div>
+                    </div>
+                </div>
+
+                <!-- Dark/Light Theme Switcher -->
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+        <!-- Hero Background Canvas/Overlay -->
+        <div class="hero-bg">
+            <div class="hero-gradient-overlay"></div>
+            <div class="hero-particles" id="hero-particles"></div>
+            <!-- High quality Budapest architecture background -->
+            <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1920&q=80" alt="Budapest Danube Luxury Skyline" class="hero-bg-img">
+        </div>
+
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <div class="hero-badge">
+                <i class="fa-solid fa-star gold-icon"></i> Exclusive Hungarian Properties
+            </div>
+            <h1 class="hero-title">Discover Your Dream Home in the Heart of Hungary</h1>
+            <p class="hero-subtitle">Curated luxury estates, expert market insights, and seamless service tailored for visionary investors.</p>
+
+            <!-- Floating Search Widget -->
+            <div class="hero-search-widget glass-card">
+                <div class="search-field">
+                    <label><i class="fa-solid fa-location-dot gold-icon"></i> Location</label>
+                    <select id="search-location" class="custom-select">
+                        <option value="all">All Hungary Locations</option>
+                        <option value="Budapest">Budapest (Districts I, V, II, XII)</option>
+                        <option value="Debrecen">Debrecen</option>
+                        <option value="Szeged">Szeged</option>
+                        <option value="Pécs">Pécs</option>
+                        <option value="Lake Balaton">Lake Balaton Region</option>
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <label><i class="fa-solid fa-building gold-icon"></i> Property Type</label>
+                    <select id="search-type" class="custom-select">
+                        <option value="all">All Types</option>
+                        <option value="Apartment">Luxury Apartment</option>
+                        <option value="Villa">Private Villa</option>
+                        <option value="Penthouse">Panoramic Penthouse</option>
+                        <option value="Land">Investment Land</option>
+                    </select>
+                </div>
+
+                <div class="search-field slider-field">
+                    <div class="slider-header">
+                        <label><i class="fa-solid fa-coins gold-icon"></i> Max Price</label>
+                        <span id="price-slider-value" class="price-val">350,000,000 Ft</span>
+                    </div>
+                    <input type="range" id="search-price" min="50000000" max="600000000" step="10000000" value="350000000" class="custom-slider">
+                </div>
+
+                <button class="btn btn-gold search-btn" id="hero-search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Properties
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS COUNTER STRIP -->
+    <section class="stats-strip">
+        <div class="container stats-grid">
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+                <div class="stat-number" data-target="1247">0</div>
+                <div class="stat-label">Properties Sold</div>
+            </div>
+
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-number" data-target="890">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">Years of Experience</div>
+            </div>
+
+            <div class="stat-box" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="stat-number-float" data-target="12.8" data-decimals="1">0.0</div>
+                <div class="stat-label">Average Annual ROI (%)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPERTY SHOWCASE GRID -->
+    <section id="properties" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="sub-title">CURATED SELECTION</span>
+                <h2 class="section-title">Featured Listings</h2>
+                <div class="gold-divider center"></div>
+                <p class="section-subtitle">Explore prime real estate opportunities carefully vetted for maximum capital growth and living comfort.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-bar" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All Listings</button>
+                <button class="filter-btn" data-filter="sale">For Sale</button>
+                <button class="filter-btn" data-filter="rent">For Rent</button>
+                <button class="filter-btn" data-filter="luxury">Luxury Collection</button>
+            </div>
+
+            <!-- Property Cards Grid -->
+            <div class="properties-grid" id="properties-grid">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE TOOLS SECTION -->
+    <section id="tools" class="section-padding dark-bg-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="sub-title gold-text">FINANCIAL INTELLIGENCE</span>
+                <h2 class="section-title light-text">Interactive Financial Tools</h2>
+                <div class="gold-divider center"></div>
+                <p class="section-subtitle light-subtext">Plan your investment seamlessly with our real-time mortgage simulator and multi-currency converter.</p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Tool 1: Mortgage Calculator -->
+                <div class="tool-card glass-card-dark" data-aos="fade-right">
+                    <div class="tool-header">
+                        <i class="fa-solid fa-calculator tool-icon"></i>
+                        <div>
+                            <h3>Mortgage Affordability Calculator</h3>
+                            <p>Calculate your estimated monthly payment and debt ratio</p>
+                        </div>
+                    </div>
+
+                    <div class="calculator-body">
+                        <div class="calc-input-group">
+                            <div class="calc-label-row">
+                                <label>Property Price</label>
+                                <span id="calc-price-display" class="calc-val-badge">120,000,000 Ft</span>
+                            </div>
+                            <input type="range" id="calc-price" min="30000000" max="400000000" step="5000000" value="120000000" class="custom-slider">
+                        </div>
+
+                        <div class="calc-input-group">
+                            <div class="calc-label-row">
+                                <label>Down Payment (%)</label>
+                                <span id="calc-down-display" class="calc-val-badge">20% (24,000,000 Ft)</span>
+                            </div>
+                            <input type="range" id="calc-down" min="10" max="80" step="5" value="20" class="custom-slider">
+                        </div>
+
+                        <div class="calc-input-group">
+                            <div class="calc-label-row">
+                                <label>Interest Rate (% / Year)</label>
+                                <span id="calc-rate-display" class="calc-val-badge">6.5%</span>
+                            </div>
+                            <input type="range" id="calc-rate" min="3.0" max="12.0" step="0.1" value="6.5" class="custom-slider">
+                        </div>
+
+                        <div class="calc-input-group">
+                            <div class="calc-label-row">
+                                <label>Loan Term (Years)</label>
+                                <span id="calc-term-display" class="calc-val-badge">20 Years</span>
+                            </div>
+                            <input type="range" id="calc-term" min="5" max="30" step="1" value="20" class="custom-slider">
+                        </div>
+
+                        <div class="calc-result-box">
+                            <div class="result-details">
+                                <span class="result-label">Estimated Monthly Payment</span>
+                                <div class="result-amount" id="calc-monthly-payment">687,420 Ft / mo</div>
+                                <span class="result-subtext" id="calc-monthly-alt">~ €1,762 EUR / mo</span>
+                            </div>
+
+                            <!-- Circular Progress for Debt ratio -->
+                            <div class="circular-progress-container">
+                                <svg class="progress-ring" width="100" height="100">
+                                    <circle class="progress-ring-bg" stroke="#1B3A4B" stroke-width="8" fill="transparent" r="40" cx="50" cy="50"/>
+                                    <circle id="dti-progress-ring" class="progress-ring-fill" stroke="#C9A84C" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="175" fill="transparent" r="40" cx="50" cy="50"/>
+                                </svg>
+                                <div class="progress-text">
+                                    <span id="dti-percent">30%</span>
+                                    <small>Rec. Income</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool 2: Live Currency Converter -->
+                <div class="tool-card glass-card-dark" data-aos="fade-left">
+                    <div class="tool-header">
+                        <i class="fa-solid fa-right-left tool-icon"></i>
+                        <div>
+                            <h3>Live Currency Converter</h3>
+                            <p>Real-time conversion rates for international investors</p>
+                        </div>
+                    </div>
+
+                    <div class="converter-body">
+                        <div class="converter-box">
+                            <label>Amount</label>
+                            <div class="input-with-select">
+                                <input type="number" id="conv-amount" value="100000" min="1" class="custom-number-input">
+                                <select id="conv-from" class="custom-select inline-select">
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="HUF">HUF (Ft)</option>
+                                    <option value="USD">USD ($)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="swap-icon-container">
+                            <button id="conv-swap-btn" class="swap-btn" title="Swap Currencies">
+                                <i class="fa-solid fa-arrows-up-down"></i>
+                            </button>
+                        </div>
+
+                        <div class="converter-box">
+                            <label>Converted Target</label>
+                            <div class="input-with-select">
+                                <input type="text" id="conv-result-val" value="39,000,000" readonly class="custom-number-input result-input">
+                                <select id="conv-to" class="custom-select inline-select">
+                                    <option value="HUF">HUF (Ft)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="USD">USD ($)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="currency-rates-table">
+                            <span class="rate-heading"><i class="fa-solid fa-circle-info"></i> Standard Benchmark Rates:</span>
+                            <div class="rates-list">
+                                <div class="rate-item"><span>1 EUR</span> <strong>390.00 HUF</strong></div>
+                                <div class="rate-item"><span>1 USD</span> <strong>360.00 HUF</strong></div>
+                                <div class="rate-item"><span>1 EUR</span> <strong>1.08 USD</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKET DASHBOARD & LEAD SHEET -->
+    <section id="dashboard" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="sub-title">REAL ESTATE MASTER INTEL</span>
+                <h2 class="section-title">Market Dashboard & Lead Intelligence</h2>
+                <div class="gold-divider center"></div>
+                <p class="section-subtitle">Real-time market analytics, Budapest price index trends, and active client pipeline overview.</p>
+            </div>
+
+            <div class="dashboard-wrapper glass-card" data-aos="fade-up">
+                <!-- Top Row: KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box blue"><i class="fa-solid fa-user-plus"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Active Leads</span>
+                            <h4 class="kpi-value">287</h4>
+                            <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +14.2% this mo</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box gold"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Conversion Rate</span>
+                            <h4 class="kpi-value">24.6%</h4>
+                            <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +3.1% YoY</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box purple"><i class="fa-solid fa-building-columns"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Portfolio Value</span>
+                            <h4 class="kpi-value">Ft 124B</h4>
+                            <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> 48 Luxury Assets</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon-box green"><i class="fa-solid fa-clock-history"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Avg. Days on Market</span>
+                            <h4 class="kpi-value">34 Days</h4>
+                            <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-down"></i> 12 days faster</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Row: Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h5><i class="fa-solid fa-chart-column gold-icon"></i> Monthly Lead Generation</h5>
+                            <span class="chart-badge">2026 YTD</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-leads-monthly"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h5><i class="fa-solid fa-chart-pie gold-icon"></i> Lead Channel Distribution</h5>
+                            <span class="chart-badge">Sources</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-lead-sources"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card full-width-chart">
+                        <div class="chart-header">
+                            <h5><i class="fa-solid fa-chart-line gold-icon"></i> Budapest Property Price Index (EUR / m²) 2022 - 2026</h5>
+                            <span class="chart-badge">Market Trend</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-price-index"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Lead Management Sheet -->
+                <div class="lead-sheet-container">
+                    <div class="lead-sheet-header">
+                        <div>
+                            <h4><i class="fa-solid fa-address-book gold-icon"></i> Client Lead Management Sheet</h4>
+                            <p class="sub-lead-text">Manage real-time inquiries, status updates, and agent assignments</p>
+                        </div>
+
+                        <div class="lead-actions">
+                            <div class="search-lead-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="lead-search-input" placeholder="Search lead by name or property...">
+                            </div>
+                            <button class="btn btn-outline" id="export-csv-btn">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                            <button class="btn btn-gold" id="add-lead-btn">
+                                <i class="fa-solid fa-plus"></i> Add New Lead
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="lead-table" id="lead-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="name">Lead Name <i class="fa-solid fa-sort"></i></th>
+                                    <th>Contact Info</th>
+                                    <th>Property Interested</th>
+                                    <th data-sort="status">Status <i class="fa-solid fa-sort"></i></th>
+                                    <th>Source</th>
+                                    <th>Assigned Agent</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lead-table-body">
+                                <!-- Injected via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES / EXPERTISE SECTION -->
+    <section id="services" class="section-padding light-gray-bg">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="sub-title">WHAT WE DO</span>
+                <h2 class="section-title">Comprehensive Real Estate Services</h2>
+                <div class="gold-divider center"></div>
+                <p class="section-subtitle">Full-cycle legal, legal-notary, relocation, and advisory solutions for buyers, sellers, and foreign investors.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card-flip" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <div class="service-icon"><i class="fa-solid fa-calculator"></i></div>
+                            <h3>Property Valuation</h3>
+                            <p class="service-desc-short">Certified valuation reports for Budapest estates.</p>
+                            <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to explore</span>
+                        </div>
+                        <div class="flip-back">
+                            <h3>Property Valuation</h3>
+                            <p>Our RICS-certified assessors deliver accurate market evaluations, yield projections, and comparative market analysis (CMA) for luxury residential and commercial properties.</p>
+                            <a href="#contact" class="service-btn">Request Valuation</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card-flip" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <div class="service-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <h3>Legal & Notary Support</h3>
+                            <p class="service-desc-short">Full Hungarian legal compliance and title check.</p>
+                            <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to explore</span>
+                        </div>
+                        <div class="flip-back">
+                            <h3>Legal & Notary Support</h3>
+                            <p>We work directly with premier Hungarian real estate attorneys to handle land registry searches, contract drafting, escrow management, and foreign buyer permits.</p>
+                            <a href="#contact" class="service-btn">Consult Legal</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card-flip" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <div class="service-icon"><i class="fa-solid fa-landmark"></i></div>
+                            <h3>Mortgage Advisory</h3>
+                            <p class="service-desc-short">Preferred rates with major EU and Hungarian banks.</p>
+                            <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to explore</span>
+                        </div>
+                        <div class="flip-back">
+                            <h3>Mortgage Advisory</h3>
+                            <p>Access exclusive mortgage products tailored for non-resident buyers and local residents with competitive fixed-rate mortgages up to 30 years.</p>
+                            <a href="#contact" class="service-btn">Get Pre-Approved</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card-flip" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <div class="service-icon"><i class="fa-solid fa-couch"></i></div>
+                            <h3>Interior Design Consultation</h3>
+                            <p class="service-desc-short">Bespoke staging and high-end architectural concepts.</p>
+                            <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to explore</span>
+                        </div>
+                        <div class="flip-back">
+                            <h3>Interior Design</h3>
+                            <p>Transform your property with premier European interior architects. We offer luxury home staging, turnkey renovations, and rental optimization design.</p>
+                            <a href="#contact" class="service-btn">View Portfolio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="service-card-flip" data-aos="fade-up" data-aos-delay="500">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <div class="service-icon"><i class="fa-solid fa-key"></i></div>
+                            <h3>Property Management</h3>
+                            <p class="service-desc-short">Hands-free rental management and tenant sourcing.</p>
+                            <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to explore</span>
+                        </div>
+                        <div class="flip-back">
+                            <h3>Property Management</h3>
+                            <p>Complete end-to-end management including tenant screening, rent collection, routine maintenance, and monthly financial reporting for hands-off investors.</p>
+                            <a href="#contact" class="service-btn">Manage Property</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="service-card-flip" data-aos="fade-up" data-aos-delay="600">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <div class="service-icon"><i class="fa-solid fa-passport"></i></div>
+                            <h3>Relocation Assistance</h3>
+                            <p class="service-desc-short">Golden visa guidance and lifestyle integration.</p>
+                            <span class="flip-hint"><i class="fa-solid fa-rotate"></i> Hover to explore</span>
+                        </div>
+                        <div class="flip-back">
+                            <h3>Relocation & Visa</h3>
+                            <p>Full support for international buyers acquiring residency through real estate investment (Guest Investor Visa), VIP airport transfers, and private school advisory.</p>
+                            <a href="#contact" class="service-btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT TESTIMONIALS (Carousel) -->
+    <section id="testimonials" class="section-padding dark-bg-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="sub-title gold-text">TRUST & REPUTATION</span>
+                <h2 class="section-title light-text">Client Testimonials</h2>
+                <div class="gold-divider center"></div>
+                <p class="section-subtitle light-subtext">Hear what foreign investors and local homeowners say about working with Real Estate Master Hungary.</p>
+            </div>
+
+            <div class="testimonial-carousel-wrapper" data-aos="zoom-in">
+                <button class="carousel-nav-btn prev-btn" id="testimonial-prev"><i class="fa-solid fa-chevron-left"></i></button>
+
+                <div class="testimonial-carousel-container" id="testimonial-container">
+                    <!-- Injected via JavaScript -->
+                </div>
+
+                <button class="carousel-nav-btn next-btn" id="testimonial-next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <div class="carousel-dots" id="testimonial-dots">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG / MARKET NEWS FEED -->
+    <section id="blog" class="section-padding">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="sub-title">INSIGHTS & ANALYSIS</span>
+                <h2 class="section-title">Market News & Investor Guides</h2>
+                <div class="gold-divider center"></div>
+                <p class="section-subtitle">Stay informed with the latest trends in the Hungarian property market and legal updates.</p>
+            </div>
+
+            <div class="blog-grid" id="blog-grid">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / INQUIRY SECTION -->
+    <section id="contact" class="section-padding light-gray-bg">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="sub-title">GET IN TOUCH</span>
+                <h2 class="section-title">Schedule a Private Consultation</h2>
+                <div class="gold-divider center"></div>
+                <p class="section-subtitle">Speak directly with our senior Budapest real estate advisors.</p>
+            </div>
+
+            <div class="contact-wrapper glass-card">
+                <!-- Left: Map & Info -->
+                <div class="contact-info-col" data-aos="fade-right">
+                    <h3>Visit Our Budapest Office</h3>
+                    <p class="office-desc">Located in the prestige District V, next to the Hungarian Parliament.</p>
+
+                    <div class="info-list">
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot gold-icon"></i>
+                            <div>
+                                <strong>Address:</strong>
+                                <p>1054 Budapest, Szabadság tér 7, Hungary</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fa-solid fa-phone gold-icon"></i>
+                            <div>
+                                <strong>Direct Line:</strong>
+                                <p>+36 1 890 4520</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fa-solid fa-envelope gold-icon"></i>
+                            <div>
+                                <strong>Email:</strong>
+                                <p>invest@realestatemaster.hu</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fa-solid fa-clock gold-icon"></i>
+                            <div>
+                                <strong>Working Hours:</strong>
+                                <p>Mon - Fri: 09:00 - 18:00 (CET)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Google Map -->
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2695.1481180290515!2d19.048995315626947!3d47.50346397917823!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dcbfd8a4362b%3A0xb35a39cb3a5d898a!2sSzabads%C3%A1g%20t%C3%A9r%207%2C%20Budapest%2C%201054%20Hungary!5e0!3m2!1sen!2shu!4v1650000000000!5m2!1sen!2shu" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="contact-form-col" data-aos="fade-left">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Full Name *</label>
+                                <input type="text" id="contact-name" required placeholder="e.g. Alexander Vance">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address *</label>
+                                <input type="email" id="contact-email" required placeholder="name@domain.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-phone">Phone Number *</label>
+                                <input type="tel" id="contact-phone" required placeholder="+36 30 123 4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Inquiry Subject</label>
+                                <select id="contact-subject" class="custom-select">
+                                    <option value="buying">Buying Property in Budapest</option>
+                                    <option value="selling">Listing/Selling My Property</option>
+                                    <option value="golden-visa">Residency / Guest Investor Visa</option>
+                                    <option value="investment">Portfolio Investment Consultation</option>
+                                    <option value="valuation">Request Free Property Valuation</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Contact Time</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="preferred_time" value="morning" checked> Morning (9:00 - 12:00)</label>
+                                <label class="radio-label"><input type="radio" name="preferred_time" value="afternoon"> Afternoon (12:00 - 17:00)</label>
+                                <label class="radio-label"><input type="radio" name="preferred_time" value="evening"> Evening (17:00 - 20:00)</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message">Your Message / Specific Requirements *</label>
+                            <textarea id="contact-message" rows="4" required placeholder="Tell us about preferred districts, budget range, or target timeline..."></textarea>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="gdpr-check" required>
+                            <label for="gdpr-check">I agree to the <a href="#" class="gold-link">Privacy Policy</a> and consent to being contacted regarding my real estate inquiry.</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold submit-btn" id="contact-submit-btn">
+                            <span class="btn-text">Send Consultation Request</span>
+                            <span class="spinner-loader" id="contact-spinner" style="display:none;"><i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY COMPARISON TRAY -->
+    <div id="sticky-compare-tray" class="compare-tray">
+        <div class="tray-content">
+            <div class="tray-info">
+                <i class="fa-solid fa-code-compare gold-icon"></i>
+                <span>Comparing Properties (<strong id="compare-count">0</strong>/3 selected)</span>
+            </div>
+
+            <div class="tray-items-preview" id="tray-items-preview">
+                <!-- Injected via JS -->
+            </div>
+
+            <div class="tray-actions">
+                <button class="btn btn-sm btn-outline" id="clear-compare-btn">Clear All</button>
+                <button class="btn btn-sm btn-gold" id="open-compare-modal-btn">Compare Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPARISON MODAL -->
+    <div id="compare-modal" class="modal-backdrop">
+        <div class="modal-box modal-lg">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-code-compare gold-icon"></i> Property Comparison</h3>
+                <button class="modal-close" id="close-compare-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="compare-modal-body">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD LEAD MODAL -->
+    <div id="add-lead-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-plus gold-icon"></i> Add New Client Lead</h3>
+                <button class="modal-close" id="close-add-lead-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-lead-form">
+                    <div class="form-group">
+                        <label>Lead Full Name *</label>
+                        <input type="text" id="new-lead-name" required placeholder="e.g. Dr. Gábor Kovács">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="new-lead-email" required placeholder="gabor.k@example.hu">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="new-lead-phone" placeholder="+36 70 987 6543">
+                    </div>
+                    <div class="form-group">
+                        <label>Property Interested In</label>
+                        <input type="text" id="new-lead-property" placeholder="e.g. Palace District Penthouse">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pipeline Status</label>
+                            <select id="new-lead-status" class="custom-select">
+                                <option value="New">New</option>
+                                <option value="Contacted">Contacted</option>
+                                <option value="Viewing">Viewing Scheduled</option>
+                                <option value="Negotiating">Negotiating</option>
+                                <option value="Closed/Won">Closed / Won</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Lead Source</label>
+                            <select id="new-lead-source" class="custom-select">
+                                <option value="Website">Website Form</option>
+                                <option value="Referral">Client Referral</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Open House">Open House</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Assigned Senior Agent</label>
+                        <select id="new-lead-agent" class="custom-select">
+                            <option value="István Varga">István Varga</option>
+                            <option value="Katalin Molnár">Katalin Molnár</option>
+                            <option value="Zoltán Nagy">Zoltán Nagy</option>
+                            <option value="Eszter Szabó">Eszter Szabó</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-gold full-width">Add to Lead Sheet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOG MODAL -->
+    <div id="blog-modal" class="modal-backdrop">
+        <div class="modal-box modal-md">
+            <div class="modal-header">
+                <h3 id="blog-modal-title">Article Title</h3>
+                <button class="modal-close" id="close-blog-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="blog-modal-content">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <!-- Col 1 -->
+            <div class="footer-col brand-col">
+                <div class="logo footer-logo">
+                    <i class="fa-solid fa-crown logo-crown"></i>
+                    <div class="logo-text">
+                        <span class="logo-title light-text">REAL ESTATE MASTER</span>
+                        <span class="logo-subtitle">HUNGARY</span>
+                    </div>
+                </div>
+                <p class="footer-desc">Hungary's premier real estate consultancy, offering unmatched market intelligence, luxury property portfolio management, and concierge services for global investors.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#properties">Featured Properties</a></li>
+                    <li><a href="#tools">Financial Calculators</a></li>
+                    <li><a href="#dashboard">Market Intelligence</a></li>
+                    <li><a href="#services">Concierge Services</a></li>
+                    <li><a href="#blog">Market Insights</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3 -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Prime Hungary Locations</h4>
+                <ul class="footer-links">
+                    <li><a href="#properties">Budapest District I (Buda Castle)</a></li>
+                    <li><a href="#properties">Budapest District V (Inner City)</a></li>
+                    <li><a href="#properties">Budapest District XII (Buda Hills)</a></li>
+                    <li><a href="#properties">Lake Balaton Villa Region</a></li>
+                    <li><a href="#properties">Debrecen University District</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4 -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Headquarters</h4>
+                <div class="footer-contact-info">
+                    <p><i class="fa-solid fa-location-dot gold-icon"></i> Szabadság tér 7, 1054 Budapest</p>
+                    <p><i class="fa-solid fa-phone gold-icon"></i> +36 1 890 4520</p>
+                    <p><i class="fa-solid fa-envelope gold-icon"></i> invest@realestatemaster.hu</p>
+                    <p><i class="fa-solid fa-shield-halved gold-icon"></i> Certified RICS & HU-RE Member</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 Real Estate Master Hungary. All Rights Reserved. Designed for Luxury Real Estate Excellence.</p>
+                <button id="back-to-top" class="back-to-top-btn" title="Back to Top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EXTERNAL JS LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- CUSTOM SCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
