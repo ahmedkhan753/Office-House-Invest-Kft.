@@ -1,0 +1,23 @@
+{
+  "name": "real-estate-master-hungary",
+  "version": "1.0.0",
+  "description": "Luxury Real Estate & Market Intelligence Demo Website for Hungary",
+  "main": "index.html",
+  "scripts": {
+    "dev": "serve .",
+    "start": "serve .",
+    "build": "echo 'Static site ready for deployment'"
+  },
+  "keywords": [
+    "real-estate",
+    "budapest",
+    "hungary",
+    "luxury",
+    "vercel"
+  ],
+  "author": "Real Estate Master Hungary",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}
